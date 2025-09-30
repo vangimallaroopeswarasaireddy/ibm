@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager with Progress Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Manage daily tasks, track progress, and boost productivity with a simple task manager that stores data locally in your browser.">
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <h1>Task Manager</h1>
+    <p class="subtitle">Add, track, and complete your tasks. Your data stays in your browser.</p>
+  </header>
+
+  <main class="app" id="app" role="main">
+    <section class="new-task" aria-labelledby="new-task-heading">
+      <h2 id="new-task-heading" class="sr-only">Create a new task</h2>
+      <form id="newTaskForm" autocomplete="off" aria-label="Add new task">
+        <input id="newTaskInput" name="title" type="text" placeholder="What do you need to do?" aria-label="Task title" required>
+        <button id="addTaskBtn" type="submit" aria-label="Add task">Add</button>
+      </form>
+    </section>
+
+    <section class="controls" aria-label="Filters and actions">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+      <button id="clearCompletedBtn" class="clear-completed" type="button">Clear Completed</button>
+    </section>
+
+  <section class="progress scroll-reveal" aria-labelledby="progress-heading">
+    <h2 id="progress-heading">Progress</h2>
+    <div class="progress-bar" aria-hidden="true">
+      <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span id="statsTotal" class="stats-counter">0</span> total •
+      <span id="statsCompleted" class="stats-counter">0</span> completed •
+      <span id="statsRemaining" class="stats-counter">0</span> remaining •
+      <span id="statsPercent" class="stats-counter">0%</span> done
+    </div>
+  </section>
+
+    <section class="task-list" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading" class="sr-only">Tasks</h2>
+      <ul id="taskList" class="tasks" role="list"></ul>
+      <div id="emptyState" class="empty-state" aria-live="polite">
+        No tasks yet. Add your first task above!
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer floating" role="contentinfo">
+    <p>Built with HTML, CSS, and JavaScript. Data saved to Local Storage.</p>
+    <p>Created by <a href="https://github.com/vangimallaroopeswarasaireddy" target="_blank">Vangimalla Roopeswara Sai Reddy </a></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
